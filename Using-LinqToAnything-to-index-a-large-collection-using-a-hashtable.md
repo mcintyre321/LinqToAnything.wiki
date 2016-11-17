@@ -2,7 +2,7 @@ Ever needed to speed up an in-memory Linq-To-Objects query, but don't want to lo
 
 I used this extension on batch process which reads in several large CSVs and joins them together using Where() clauses to reduce processing time from 1hr to 5m.
 
-Here is an example of indexing a large collection using a Lookup
+Here is an example of indexing a large collection using by using a hashtable lookup instead of iterating when you use a .Where clause.
 
 ```cs
 public static void Program(string[] args)
