@@ -4,9 +4,7 @@ Ever needed to speed up a Linq-To-Objects query, but don't want to lose the Linq
 ```cs
 public static void Program(string[] args)
 {
-    var users= CsvHelper.ReadCsv<User>("users.csv")).ToArray()
-        .AsQueryable()
-        .IndexOn(u => u.UserId);
+    var users= CsvHelper.ReadCsv<User>("users.csv"));
         
     var friendShips = CsvHelper.ReadCsv<Friendship>("friendships.csv")).ToArray()
         .AsQueryable()
@@ -14,8 +12,7 @@ public static void Program(string[] args)
 
     var joined=
         from user in users
-        let friends = friendships.Where(fs => fs.UserId == fs.FriendUserId)
-            .Select(fs => users.Where(u => u.UserId == fs.UserId).Single()).ToArray() 
+        let friendIds = friendships.Where(fs => fs.UserId == fs.FriendUserId).ToArray() 
         select new { user, friends};
 
     Console.WriteLine(DateTime.Now);
