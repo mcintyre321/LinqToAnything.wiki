@@ -1,5 +1,8 @@
-Ever needed to speed up a Linq-To-Objects query, but don't want to lose the Linq syntax?
- Here is an example of indexing a large collection using a Lookup
+Ever needed to speed up an in-memory Linq-To-Objects query, but don't want to lose the Linq syntax?
+
+I used this extension on batch process which reads in several large CSVs and joins them together using Where() clauses to reduce processing time from 1hr to 5m.
+
+Here is an example of indexing a large collection using a Lookup
 
 ```cs
 public static void Program(string[] args)
