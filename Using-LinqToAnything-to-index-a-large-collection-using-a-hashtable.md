@@ -7,16 +7,20 @@ Here is an example of indexing a large collection using a Lookup
 ```cs
 public static void Program(string[] args)
 {
-    var users= CsvHelper.ReadCsv<User>("users.csv"));
+    var users= CsvHelper.ReadCsv<User>("users.csv")).ToArray()
+        .AsQueryable()
+        .IndexOn(u => u.UserId);
         
     var friendShips = CsvHelper.ReadCsv<Friendship>("friendships.csv")).ToArray()
         .AsQueryable()
-        .IndexOn(u => u.UserId);
+        .IndexOn(fr => fr.UserId);
 
-    var joined=
-        from user in users
-        let friendIds = friendships.Where(fs => fs.UserId == fs.FriendUserId).ToArray() 
-        select new { user, friends};
+    var joined =
+	from user in users
+	let friends = friendships.Where(fr => fr.UserId == user.UserId)
+	    .Select(fr => users.Where(u => u.UserId == fr.FriendUserId).ToArray())
+	    .ToArray()
+	select new { user, friends};
 
     Console.WriteLine(DateTime.Now);
     var agg = joined.ToArray();
