@@ -1,4 +1,4 @@
-```
+```cs
  public static void CrunchNumbers()
         {
             var users= CsvHelper.ReadCsv<User>("users.csv")).ToArray().AsQueryable()
